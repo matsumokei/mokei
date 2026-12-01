@@ -1,0 +1,248 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props { lang: 'ja' | 'en' }
+const { lang } = Astro.props;
+const t = (ja: string, en: string) => lang === 'ja' ? ja : en;
+
+const HITACHI_ERA_DETAIL_URL = '/blog/career/from-physics-to-hitachi/';
+
+const hitachiProjects = [
+  {
+    title: t('金融分野向けセキュアパイプラインの開発', 'Developing Secure Pipeline For Financial Sector'),
+    period: t('2023.04 - 現在', '2023.04 - Present'),
+    tech: 'shell, Linux(RedHat/Windows), Docker, Jenkins, Syft, Grype',
+  },
+  {
+    title: t('SBOM・ソフトウェア構成要素管理ツールの評価', 'Evaluation of SBOM/Software Components Management Tools'),
+    period: t('2023.04 - 現在', '2023.04 - Present'),
+  },
+  {
+    title: t('金融分野向けDevSecOps CI/CDパイプラインの開発', 'Developing DevSecOps CI/CD Pipeline For Financial Sector'),
+    period: t('2023.04 - 現在', '2023.04 - Present'),
+    tech: 'Golang, Python, shell, Linux(Ubuntu), Docker, GitLab, Jenkins, Syft, Grype',
+  },
+  {
+    title: t('SBOM生成・脆弱性検出ツールの評価', 'Evaluation of SBOM Generate / Vulnerabilities Detection Tools'),
+    period: t('2023.04 - 現在', '2023.04 - Present'),
+    tech: 'shell, CUE, Linux(Ubuntu), Syft, Grype',
+  },
+  {
+    title: t('セキュアCI/CD・ビルドパイプラインの開発', 'Developing Secure CI/CD / Build Pipeline'),
+    period: t('2023.04 - 現在', '2023.04 - Present'),
+    tech: 'shell, Python, Linux(Ubuntu), Kubernetes, GitLab, Tekton, Sigstore, Syft, Grype, Docker',
+  },
+];
+
+const careerItems = [
+  {
+    date: '2023-04',
+    title: t('株式会社日立製作所 研究開発グループ 研究員', 'Researcher at Hitachi, Ltd. R&D'),
+    description: t('横浜・戸塚。ソフトウェアサプライチェーンセキュリティ、DevSecOps、セキュアCI/CDパイプラインの開発に従事。', 'Yokohama Totsuka. Working on Software Supply Chain Security, DevSecOps, and Secure CI/CD Pipeline development.'),
+    detailUrl: HITACHI_ERA_DETAIL_URL,
+    projects: hitachiProjects,
+  },
+  {
+    date: '2022-07',
+    title: t('日本原子力研究開発機構（JAEA）インターン', 'Intern at Japan Atomic Energy Agency (JAEA)'),
+    description: t('柏。メンター：Yuki Nagai。', 'Kashiwa. Mentor: Yuki Nagai.'),
+  },
+  {
+    date: '2021-04',
+    title: t('産業技術総合研究所（AIST）量子コンピューティング研究員', 'Quantum Computing Researcher at AIST'),
+    description: t('産業技術総合研究所 松崎チーム。', 'Matsuzaki Team. National Institute of Advanced Industrial Science and Technology.'),
+  },
+];
+
+const educationItems = [
+  {
+    date: '2021-04',
+    title: t('東京理科大学 大学院 物理学専攻（修士課程）', 'Master degree Physics at Tokyo University of Science'),
+    description: t('Nikuni研究室。', 'Nikuni laboratory.'),
+  },
+  {
+    date: '2017-04',
+    title: t('東京理科大学 物理学科（学士課程）', 'Bachelor degree Physics at Tokyo University of Science'),
+    description: t('物理学科。', 'Physics department.'),
+  },
+];
+
+const publications = [
+  {
+    title: 'Theoretical analysis of photonic resonances in spectroscopic measurements of a Kerr nonlinear resonator',
+    year: 2026,
+    url: 'https://iopscience.iop.org/article/10.35848/1347-4065/ae6497/meta',
+  },
+  {
+    title: 'Spectroscopic estimation of the photon number for superconducting Kerr parametric oscillators',
+    year: 2023,
+    url: 'https://iopscience.iop.org/article/10.35848/1347-4065/acc3a8/meta',
+  },
+  {
+    title: 'Calculation of Gibbs partition function with imaginary time evolution on near-term quantum computers',
+    year: 2022,
+    url: 'https://iopscience.iop.org/article/10.35848/1347-4065/ac5152/meta',
+  },
+];
+
+const presentationsEn = [
+  {
+    title: 'Beyond Guidelines - Designing and Implementing Robust Build Pipelines',
+    conference: 'Open Source Summit Japan 2023',
+    location: 'Ariake, Tokyo, Japan',
+    year: 2023,
+    url: 'https://youtu.be/aLk83mxz8OM',
+  },
+  {
+    title: 'Spectroscopic method for measuring the number of photons in superconducting Kerr parametric oscillators',
+    conference: 'APS March Meeting 2023',
+    location: 'Las Vegas',
+    year: 2023,
+    url: 'https://ui.adsabs.harvard.edu/abs/2023APS..MARB73012M/abstract',
+  },
+  {
+    title: 'Spectroscopic method for measuring the number of photons in superconducting Kerr parametric oscillators',
+    conference: 'SSDM (Solid State Devices and Materials) 2023',
+    location: 'Makuhari',
+    year: 2023,
+    url: 'https://ssdm.jp/2023/committees.html',
+  },
+];
+
+const presentationsJa = [
+  {
+    title: 'SLSAワークショップ アシスタント',
+    conference: 'SLSAワークショップ By OpenSSF',
+    location: '国際文化会館',
+    year: 2024,
+    url: 'https://www.linuxfoundation.jp/events/2024/10/join-us-at-the-slsa-workshop-on-november-1/',
+  },
+  {
+    title: 'OSSの依存関係に注目した脆弱性評価・対策への適用提案',
+    conference: 'ネットワーク科学研究会',
+    location: '同志社大学（今出川キャンパス）',
+    year: 2023,
+    url: 'https://www.network-science-seminar.com/activities/2023/poster',
+  },
+  {
+    title: 'NISQデバイスを用いた分配関数の計算',
+    conference: '第4回量子ソフトウェア研究会',
+    location: 'オンライン',
+    year: 2021,
+  },
+  {
+    title: 'NISQデバイスを用いた分配関数の計算 II',
+    conference: '日本物理学会 2021年秋季大会',
+    location: 'オンライン',
+    year: 2021,
+  },
+  {
+    title: 'NISQデバイスを用いた分配関数の計算',
+    conference: '日本物理学会 第76回年次大会 (2021年)',
+    location: 'オンライン',
+    year: 2021,
+  },
+];
+---
+
+<Layout title="CV — Keisuke's Notes" description={t('Keisuke Matsumotoの経歴・研究業績', 'Curriculum Vitae of Keisuke Matsumoto')} lang={lang}>
+  <article class="post cv" lang={lang}>
+    <nav class="cv-nav cv-language-switch" aria-label={t('表示言語', 'Language')}>
+      <a href="/cv/" lang="ja" hreflang="ja" aria-current={lang === 'ja' ? 'page' : undefined}>日本語</a>
+      <a href="/cv/en/" lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>English</a>
+    </nav>
+    <h1>Keisuke Matsumoto</h1>
+    <p class="post-meta">{t('ソフトウェア開発者・研究員', 'Software Developer and Researcher')}</p>
+
+    <nav class="cv-nav" aria-label={t('CVの目次', 'CV sections')}>
+      <a href="#career">{t('職歴', 'Career')}</a>
+      <a href="#education">{t('学歴', 'Education')}</a>
+      <a href="#publications">{t('論文', 'Publications')}</a>
+      <a href="#presentations">{t('発表', 'Presentations')}</a>
+    </nav>
+
+    <section id="career" aria-labelledby="career-heading">
+      <h2 id="career-heading">{t('職歴', 'Career')}</h2>
+      <ul class="cv-list">
+        {careerItems.map((item) => (
+          <li>
+            <time class="cv-date" datetime={item.date}>{item.date}</time>
+            <div class="cv-entry">
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              {item.detailUrl && <p class="cv-meta"><a href={item.detailUrl}>{t('これまでの経歴', 'Career background (Japanese)')}</a></p>}
+              {item.projects && (
+                <details class="cv-projects">
+                  <summary>{t('プロジェクト', 'Projects')} ({item.projects.length})</summary>
+                  <ul class="cv-sublist">
+                    {item.projects.map((project) => (
+                      <li>
+                        <h4>{project.title}</h4>
+                        <p class="cv-meta">{project.period}</p>
+                        {project.tech && <p class="cv-meta">{project.tech}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">{t('学歴', 'Education')}</h2>
+      <ul class="cv-list">
+        {educationItems.map((item) => (
+          <li>
+            <time class="cv-date" datetime={item.date}>{item.date}</time>
+            <div class="cv-entry">
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="publications" aria-labelledby="publications-heading">
+      <h2 id="publications-heading">{t('論文', 'Publications')}</h2>
+      <ul class="cv-list">
+        {publications.map((pub) => (
+          <li>
+            <time class="cv-date" datetime={String(pub.year)}>{pub.year}</time>
+            <div class="cv-entry">
+              <a lang="en" href={pub.url} target="_blank" rel="noopener noreferrer">{pub.title}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="presentations" aria-labelledby="presentations-heading">
+      <h2 id="presentations-heading">{t('発表', 'Presentations')}</h2>
+      {[
+        { language: t('英語での発表', 'Presentations in English'), lang: 'en', items: presentationsEn },
+        { language: t('日本語での発表', 'Presentations in Japanese'), lang: 'ja', items: presentationsJa },
+      ].map((group) => (
+        <>
+          <h3 class="cv-language">{group.language}</h3>
+          <ul class="cv-list" lang={group.lang}>
+            {group.items.map((pres) => (
+              <li>
+                <time class="cv-date" datetime={String(pres.year)}>{pres.year}</time>
+                <div class="cv-entry">
+                  {pres.url
+                    ? <a href={pres.url} target="_blank" rel="noopener noreferrer">{pres.title}</a>
+                    : <span>{pres.title}</span>}
+                  <p class="cv-meta">{pres.conference} · {pres.location}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </section>
+  </article>
+</Layout>

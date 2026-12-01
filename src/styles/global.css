@@ -282,6 +282,17 @@ article.cv h2 {
   font-size: 0.85rem;
 }
 
+.cv-language-switch {
+  margin-bottom: 1.5rem;
+}
+
+.cv-language-switch [aria-current="page"] {
+  color: var(--fg);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 ul.cv-list {
   list-style: none;
   margin: 0 0 1rem;
